@@ -1,0 +1,97 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #000000;
+}
+.saat {
+  width: 350px;
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /*    background: #fff; */
+  background-image: url(assets/saat2.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  border-radius: 50%;
+  border: 20px solid#fff;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.1), 0 20px 20px rgba(0, 0, 0, 0.2),
+    0 0 0 4px rgba(255, 255, 255, 1);
+}
+
+.saat::before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #848484;
+  border: 2px solid #fff;
+  z-index: 100000;
+  border-radius: 50%;
+}
+.vaxt,
+.deq,
+.san {
+  position: absolute;
+}
+.vaxt,
+.eq {
+  width: 160px;
+  height: 160px;
+}
+.deq,
+.dq {
+  width: 190px;
+  height: 190px;
+}
+
+.san,
+.sn {
+  width: 230px;
+  height: 230px;
+}
+.eq,
+.dq,
+.sn {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  border-radius: 50%;
+}
+
+.eq::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 80px;
+  background: #000000;
+  z-index: 10;
+  border-radius: 6px 6px 0 0;
+}
+.dq::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 90px;
+  background: #330000;
+  z-index: 11;
+  border-radius: 6px 6px 0 0;
+}
+.sn::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 150px;
+  background: #ff6767;
+  z-index: 12;
+  border-radius: 6px 6px 0 0;
+}
