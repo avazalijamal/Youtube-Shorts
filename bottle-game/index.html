@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>Şişe Vurma Oyunu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-left">
+      <div><b>Score:</b> <span id="score">0</span></div>
+      <div><b>Combo:</b> <span id="combo">0</span></div>
+      <div><b>Accuracy:</b> <span id="acc">0%</span></div>
+    </div>
+    <div class="hud-right">
+      <div><b>Mermi:</b> <span id="ammo">0</span></div>
+      <div><b>Vurulan:</b> <span id="hit">0</span>/<span id="total">0</span></div>
+    </div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <!-- START MODAL -->
+  <div id="startModal" class="modal">
+    <div class="modal-card">
+      <h1>Şişe Vurma</h1>
+      <p>Kaç şişe olsun?</p>
+      <div class="row">
+        <input id="bottleCount" type="number" min="1" max="50" value="3" />
+        <button id="startBtn">Başlat</button>
+      </div>
+      <p class="hint">
+        Mobil: Parmağını sürüşdür → nişan al. Ekrana toxun → ateş et.
+      </p>
+    </div>
+  </div>
+
+  <!-- END MODAL (NEW: Stars + fun layout) -->
+  <div id="endModal" class="modal hidden">
+    <div class="modal-card result-card">
+      <div class="result-header">
+        <div class="badge" id="resultBadge">Bitti</div>
+        <h2 id="endTitle">Oyun Bitti</h2>
+        <div id="starRow" class="stars" aria-label="rating">☆☆☆</div>
+      </div>
+
+      <div class="result-grid">
+        <div class="pill">
+          <div class="pill-title">Score</div>
+          <div class="pill-value" id="resScore">0</div>
+        </div>
+        <div class="pill">
+          <div class="pill-title">Accuracy</div>
+          <div class="pill-value" id="resAcc">0%</div>
+        </div>
+        <div class="pill">
+          <div class="pill-title">Vurulan</div>
+          <div class="pill-value" id="resHit">0/0</div>
+        </div>
+        <div class="pill">
+          <div class="pill-title">Atış</div>
+          <div class="pill-value" id="resShots">0</div>
+        </div>
+      </div>
+
+      <div class="result-tip" id="resultTip">İpucu: Combo tutmağa çalış ✨</div>
+
+      <div class="row row-center">
+        <button id="restartBtn" class="primary">Yenidən oyna</button>
+        <button id="backToStartBtn">Şişə sayını dəyiş</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HIDDEN ASSETS (HTML içindən JS oxuyacaq) ============ -->
+  <div id="assetBank" aria-hidden="true">
+    <img id="asset-bottleFull"   class="asset" src="assets/bottle_full.png"   alt="" />
+    <img id="asset-bottleBroken" class="asset" src="assets/bottle_broken.png" alt="" />
+    <img id="asset-bullet"       class="asset" src="assets/bullet.png"        alt="" />
+    <img id="asset-crosshair"    class="asset" src="assets/crosshair.png"     alt="" />
+    <img id="asset-muzzle"       class="asset" src="assets/muzzle_flash.png"  alt="" />
+    <img id="asset-gunIdle"      class="asset" src="assets/gun_idle.png"      alt="" />
+    <img id="asset-gunFire"      class="asset" src="assets/gun_fire.png"      alt="" />
+    <img id="asset-rope"         class="asset" src="assets/rope.png"          alt="" />
+  </div>
+
+  <!--
+    AÇIQLAMA:
+    Bu <img> tag-ləri görünmür (CSS display:none).
+    Browser yenə də yükləyir. app.js bu elementləri id ilə alıb canvas-da çəkir.
+  -->
+  <!-- ================================================================= -->
+
+  <script src="app.js"></script>
+</body>
+</html>
