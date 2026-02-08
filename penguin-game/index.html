@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pinqivin Qaçır (Canvas)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>🐧 Pinqivin Qaçır</h1>
+        <p>
+          Ox düymələri ilə hərəkət et. Arxa fon pinqivinlə birlikdə sürüşəcək.
+        </p>
+      </header>
+
+      <div class="hud">
+        <div><b>Məsafə:</b> <span id="dist">0</span> m</div>
+        <div><b>Sürət:</b> <span id="spd">0</span> px/s</div>
+        <button id="restart">Yenidən</button>
+      </div>
+
+      <canvas id="game" width="900" height="520"></canvas>
+
+      <footer>
+        <small>
+          Assets: <code>assets/ps.jpg</code> (arxa fon),
+          <code>assets/pss.png</code> (pinqivin sheet)
+        </small>
+      </footer>
+    </div>
+
+    <!-- ŞƏKİLLƏR HTML-DƏ GİZLİ YÜKLƏNİR -->
+    <div id="preload" aria-hidden="true">
+      <img id="bgImg" src="assets/ps.jpg" alt="" />
+      <img id="penguinSheet" src="assets/pss.png" alt="" />
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
