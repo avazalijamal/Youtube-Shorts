@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X-O Oyunu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app" role="application" aria-label="X-O oyunu">
+    <div class="top">
+      <div class="brand">
+        <h1>X-O Oyunu</h1>
+        <p>3x3 klassik — gözoxşayan dizayn + işlək mexanika</p>
+      </div>
+
+      <div class="chip" id="turnChip" aria-live="polite">
+        <div class="dot x" id="turnDot"></div>
+        <span>Növbə:</span>
+        <strong id="turnText">X</strong>
+      </div>
+    </div>
+
+    <div class="boardWrap">
+      <div class="board" id="board" aria-label="Oyun lövhəsi"></div>
+    </div>
+
+    <div class="toast hidden" id="toast" aria-live="polite">
+      <div id="toastText"><strong>Hazır!</strong> Oyuna başla.</div>
+      <button class="primary" id="playAgainBtn">Yenidən</button>
+    </div>
+
+    <div class="bottom">
+      <div class="score">
+        <div class="pill"><span>🏆 X:</span> <b id="scoreX">0</b></div>
+        <div class="pill"><span>🏆 O:</span> <b id="scoreO">0</b></div>
+        <div class="pill"><span>🤝 Heç-heçə:</span> <b id="scoreD">0</b></div>
+      </div>
+
+      <div class="actions">
+        <div class="toggle" id="aiToggle" title="AI açıq olanda O avtomatik oynayır">
+          <span>AI (O)</span>
+          <div class="switch">
+            <div class="knob"></div>
+          </div>
+        </div>
+        <button id="resetBtn">Sıfırla</button>
+      </div>
+    </div>
+
+    <div class="hint">İpucu: AI-ni aktiv etsən, sən X olursan, kompüter O ilə oynayır.</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
