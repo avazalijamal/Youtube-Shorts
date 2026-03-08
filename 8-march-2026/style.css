@@ -1,0 +1,454 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --rose: #c0396b;
+  --blush: #f2a7c3;
+  --cream: #fff5ee;
+  --gold: #d4a843;
+  --deep: #1a0a12;
+  --petal1: #e8698a;
+  --petal2: #f0a0b8;
+  --petal3: #c4507a;
+  --leaf: #6b8f5e;
+}
+
+body {
+  background: var(--deep);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Cormorant Garamond', serif;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--blush), var(--rose));
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+  box-shadow: 0 0 15px var(--rose);
+}
+
+/* Background */
+.bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 80%, #2d0a1e 0%, var(--deep) 50%, #0d0508 100%);
+  z-index: 0;
+}
+
+/* Stars / sparkles */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sparkle::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 10px;
+  opacity: 0.3;
+  animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+/* Petals falling */
+.petal {
+  position: fixed;
+  top: -60px;
+  pointer-events: none;
+  z-index: 2;
+  animation: fall linear infinite;
+  opacity: 0.7;
+}
+
+.petal svg {
+  animation: spin linear infinite;
+  filter: drop-shadow(0 0 4px var(--rose));
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(110vh) translateX(80px);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Main container */
+.container {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Big number */
+.big-date {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(100px, 25vw, 220px);
+  font-weight: 700;
+  line-height: 0.85;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--blush) 40%, var(--rose) 70%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200%;
+  animation: shimmer 4s linear infinite, floatNum 6s ease-in-out infinite;
+  text-shadow: none;
+  position: relative;
+  letter-spacing: -6px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes floatNum {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.mart-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(24px, 6vw, 60px);
+  color: var(--blush);
+  letter-spacing: 8px;
+  margin-top: -10px;
+  animation: fadeSlideUp 1.2s ease 0.3s both;
+  opacity: 0.9;
+}
+
+/* Divider line with flower */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 30px 0;
+  animation: fadeSlideUp 1.2s ease 0.6s both;
+}
+
+.divider-line {
+  height: 1px;
+  width: 80px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.divider-icon {
+  font-size: 24px;
+  animation: spin 8s linear infinite;
+  display: inline-block;
+}
+
+/* Main message */
+.message {
+  max-width: 680px;
+  animation: fadeSlideUp 1.2s ease 0.9s both;
+}
+
+.message h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 48px);
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+.message h1 span {
+  font-style: italic;
+  color: var(--blush);
+}
+
+.message p {
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: rgba(255, 245, 238, 0.75);
+  line-height: 1.8;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* Poem card */
+.poem-card {
+  margin: 40px auto;
+  max-width: 560px;
+  background: linear-gradient(135deg, rgba(192, 57, 107, 0.12), rgba(212, 168, 67, 0.08));
+  border: 1px solid rgba(212, 168, 67, 0.25);
+  border-radius: 4px;
+  padding: 36px 44px;
+  position: relative;
+  animation: fadeSlideUp 1.2s ease 1.2s both;
+  backdrop-filter: blur(8px);
+}
+
+.poem-card::before,
+.poem-card::after {
+  content: '❧';
+  position: absolute;
+  color: var(--gold);
+  font-size: 28px;
+  opacity: 0.5;
+}
+
+.poem-card::before {
+  top: 12px;
+  left: 16px;
+}
+
+.poem-card::after {
+  bottom: 12px;
+  right: 16px;
+  transform: rotate(180deg);
+}
+
+.poem-card p {
+  font-style: italic;
+  font-size: clamp(16px, 2.2vw, 20px);
+  color: var(--cream);
+  line-height: 2;
+  font-weight: 300;
+}
+
+.poem-card .highlight {
+  color: var(--blush);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Floating hearts / flowers */
+.float-icons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0;
+  animation: fadeSlideUp 1.2s ease 1.5s both;
+}
+
+.float-icon {
+  font-size: 28px;
+  animation: bobFloat 3s ease-in-out infinite;
+  display: inline-block;
+  filter: drop-shadow(0 0 8px var(--rose));
+}
+
+.float-icon:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.float-icon:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.float-icon:nth-child(4) {
+  animation-delay: 1.2s;
+}
+
+.float-icon:nth-child(5) {
+  animation-delay: 1.6s;
+}
+
+@keyframes bobFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  33% {
+    transform: translateY(-10px) rotate(-8deg);
+  }
+
+  66% {
+    transform: translateY(-5px) rotate(6deg);
+  }
+}
+
+/* CTA button */
+.cta-btn {
+  margin-top: 30px;
+  padding: 16px 50px;
+  background: transparent;
+  border: 1px solid var(--rose);
+  color: var(--blush);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s;
+  animation: fadeSlideUp 1.2s ease 1.8s both;
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--rose);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+.cta-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.cta-btn:hover {
+  color: var(--cream);
+}
+
+/* Signature */
+.signature {
+  margin-top: 60px;
+  font-style: italic;
+  color: rgba(255, 245, 238, 0.35);
+  font-size: 14px;
+  letter-spacing: 3px;
+  animation: fadeSlideUp 1.2s ease 2.1s both;
+}
+
+/* Confetti burst on button click */
+.confetti-piece {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 999;
+  border-radius: 2px;
+  animation: confettiFall 2s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(720deg);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Rose SVG decorations */
+.rose-left,
+.rose-right {
+  position: fixed;
+  bottom: -20px;
+  z-index: 3;
+  opacity: 0.55;
+  animation: roSway 5s ease-in-out infinite;
+}
+
+.rose-left {
+  left: -20px;
+  animation-delay: 0s;
+}
+
+.rose-right {
+  right: -20px;
+  transform: scaleX(-1);
+  animation-delay: 1s;
+}
+
+@keyframes roSway {
+
+  0%,
+  100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(5deg) translateY(-10px);
+  }
+}
+
+.rose-right {
+  animation-name: roSwayR;
+}
+
+@keyframes roSwayR {
+
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(-5deg) translateY(0);
+  }
+
+  50% {
+    transform: scaleX(-1) rotate(5deg) translateY(-10px);
+  }
+}

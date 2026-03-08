@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 Mart - Beynəlxalq Qadınlar Günü</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="bg"></div>
+  <div class="cursor" id="cursor"></div>
+
+  <!-- Falling petals -->
+  <div id="petals-container"></div>
+
+  <!-- Sparkles -->
+  <div id="sparkles"></div>
+
+  <!-- Rose decorations -->
+  <svg class="rose-left" width="180" height="300" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M90 280 C90 280 85 200 80 160 C75 120 60 100 50 80 C40 60 45 30 70 20 C80 16 90 18 95 25 C100 18 110 16 120 20 C145 30 150 60 140 80 C130 100 115 120 110 160 C105 200 100 280 90 280Z"
+      fill="#6b3040" opacity="0.8" />
+    <path d="M90 25 C90 25 75 50 72 70 C69 90 78 110 90 120 C102 110 111 90 108 70 C105 50 90 25 90 25Z" fill="#c0396b"
+      opacity="0.9" />
+    <path d="M70 35 C70 35 50 55 52 75 C54 90 68 105 82 115 C80 95 72 75 70 35Z" fill="#e8698a" opacity="0.8" />
+    <path d="M110 35 C110 35 130 55 128 75 C126 90 112 105 98 115 C100 95 108 75 110 35Z" fill="#e8698a"
+      opacity="0.8" />
+    <path d="M55 60 C55 60 38 80 42 100 C46 115 62 128 78 132 C72 112 60 90 55 60Z" fill="#c0396b" opacity="0.7" />
+    <path d="M125 60 C125 60 142 80 138 100 C134 115 118 128 102 132 C108 112 120 90 125 60Z" fill="#c0396b"
+      opacity="0.7" />
+    <!-- stem -->
+    <line x1="90" y1="120" x2="90" y2="280" stroke="#6b8f5e" stroke-width="4" />
+    <!-- leaves -->
+    <ellipse cx="76" cy="180" rx="22" ry="10" fill="#6b8f5e" opacity="0.9" transform="rotate(-30 76 180)" />
+    <ellipse cx="104" cy="220" rx="22" ry="10" fill="#6b8f5e" opacity="0.9" transform="rotate(30 104 220)" />
+  </svg>
+
+  <svg class="rose-right" width="180" height="300" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M90 280 C90 280 85 200 80 160 C75 120 60 100 50 80 C40 60 45 30 70 20 C80 16 90 18 95 25 C100 18 110 16 120 20 C145 30 150 60 140 80 C130 100 115 120 110 160 C105 200 100 280 90 280Z"
+      fill="#6b3040" opacity="0.8" />
+    <path d="M90 25 C90 25 75 50 72 70 C69 90 78 110 90 120 C102 110 111 90 108 70 C105 50 90 25 90 25Z" fill="#c0396b"
+      opacity="0.9" />
+    <path d="M70 35 C70 35 50 55 52 75 C54 90 68 105 82 115 C80 95 72 75 70 35Z" fill="#e8698a" opacity="0.8" />
+    <path d="M110 35 C110 35 130 55 128 75 C126 90 112 105 98 115 C100 95 108 75 110 35Z" fill="#e8698a"
+      opacity="0.8" />
+    <path d="M55 60 C55 60 38 80 42 100 C46 115 62 128 78 132 C72 112 60 90 55 60Z" fill="#c0396b" opacity="0.7" />
+    <path d="M125 60 C125 60 142 80 138 100 C134 115 118 128 102 132 C108 112 120 90 125 60Z" fill="#c0396b"
+      opacity="0.7" />
+    <line x1="90" y1="120" x2="90" y2="280" stroke="#6b8f5e" stroke-width="4" />
+    <ellipse cx="76" cy="180" rx="22" ry="10" fill="#6b8f5e" opacity="0.9" transform="rotate(-30 76 180)" />
+    <ellipse cx="104" cy="220" rx="22" ry="10" fill="#6b8f5e" opacity="0.9" transform="rotate(30 104 220)" />
+  </svg>
+
+  <!-- Main content -->
+  <div class="container">
+
+    <div class="big-date">8</div>
+    <div class="mart-text">M A R T</div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">✿</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="message">
+      <h1>Dünyamızı <span>gözəlləşdirən</span>,<br>ürəklərimizi isidən xanımlara</h1>
+      <p>Siz — qüvvət, sevgi, həyatın ən parlaq işığısınız.<br>
+        Bu gün sizin gününüzdür. Bu gün — <em>sizi sevənlərin gününüz</em>.</p>
+    </div>
+
+    <div class="poem-card">
+      <p>
+        Çiçək açır bahar sizin gülüşünüzlə,<br>
+        Gecə ulduz olur nazlı baxışınızla.<br>
+        <span class="highlight">Hər qadın bir dünyadır</span> — gizli, dərin, sonsuz,<br>
+        Sevgidir əliniz, işıqdır addımınız.
+      </p>
+    </div>
+
+    <div class="float-icons">
+      <span class="float-icon">🌹</span>
+      <span class="float-icon">💐</span>
+      <span class="float-icon">🌸</span>
+      <span class="float-icon">✨</span>
+      <span class="float-icon">🌺</span>
+    </div>
+
+    <button class="cta-btn" id="celebrateBtn" onclick="celebrate()">
+      Təbriklər! 🎉
+    </button>
+
+    <div class="signature">— 8 Mart · Beynəlxalq Qadınlar Günü —</div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
